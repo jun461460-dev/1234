@@ -1,11 +1,25 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { QuestionVariant } from "../types";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const ai = new GoogleGenAI({ 
+  apiKey: process.env.GEMINI_API_KEY || ''
+});
 
 const model = "gemini-3-flash-preview";
 
+function checkKey() {
+  const key = process.env.GEMINI_API_KEY;
+  // 在 AI Studio 平台内，如果 key 是占位符或为空，SDK 通常能自动处理
+  // 这里只在检测到明确的 'undefined' 字符串（Vercel 常见构建错误）时发出强烈警告
+  if (!key || key === 'undefined') {
+    console.error("Gemini API Key is missing. If you are on Vercel, please check your Environment Variables.");
+    return false;
+  }
+  return true;
+}
+
 export async function recognizeQuestion(imageData: string, mimeType: string) {
+  checkKey(); // 仅作控制台提示，不再中断执行
   const prompt = `你是一个专业的全科教师。请识别图片中的错题内容。
 提取以下信息：
 1. 题目文本 (content)
