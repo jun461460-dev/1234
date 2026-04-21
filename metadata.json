@@ -1,0 +1,13 @@
+{
+  "name": "错题举一反三打印机",
+  "description": "全科通用错题学习工具，支持拍照识别、智能生成变式题、历史错题本及PDF打印功能。",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "OCR识别",
+    "智能举一反三",
+    "错题本管理",
+    "PDF打印导出"
+  ]
+}
